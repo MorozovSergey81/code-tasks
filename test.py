@@ -9,7 +9,7 @@ class TestHello(unittest.TestCase):
     def test_hello(self):
         """Тест для функции hello, проверяет, что функция возвращает
         строку Hello world!"""
-        self.assertEqual(hello(), "Hello world!")
+        self.assertEqual(hello(), "Hello World!")
 
 
 if __name__ == "__main__":

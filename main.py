@@ -1,5 +1,6 @@
 def hello() -> str:
     """Возвращает приветствие Hello World!"""
+    return "Hello World!"
     pass
 
 
