@@ -35,6 +35,18 @@ def get_shortest_path(
 
 
 def __floyd_warshall(dist_matrix: list[list[int]]) -> list[list[int]]:
+    """
+    Реализует алгоритм Флойда-Уоршелла для поиска кратчайших расстояний между всеми парами вершин.
+
+    :param dist_matrix: Квадратная матрица расстояний, где `dist_matrix[i][j]` — вес ребра (i, j).
+                        Если вершины не соединены, значение `None`.
+    :type dist_matrix: list[list[int]]
+    :return: Матрица `dist`, где `dist[i][j]` содержит кратчайшее расстояние от вершины `i` к `j`.
+             Если `i == j`, то `dist[i][i] = 0`.
+             Если `j` недостижима из `i`, то `dist[i][j] = inf`.
+    :rtype: list[list[int]]
+    :raises RuntimeError: Если в графе обнаружен цикл отрицательной стоимости.
+    """
   
     n = len(dist_matrix)
 
@@ -72,6 +84,21 @@ def __floyd_warshall(dist_matrix: list[list[int]]) -> list[list[int]]:
 def __restore_path(
     dist_matrix: list[list[int]], dist: list[list[int]], source_idx: int, target_idx: int) -> list[int]:
     if dist[source_idx][target_idx] == INF:
+        """
+    Восстанавливает кратчайший путь от начальной вершины до целевой на основе матрицы расстояний.
+
+    :param dist_matrix: Исходная матрица расстояний, содержащая веса рёбер графа.
+    :type dist_matrix: list[list[int]]
+    :param dist: Матрица кратчайших расстояний, полученная с помощью `__floyd_warshall`.
+    :type dist: list[list[int]]
+    :param source_idx: Индекс начальной вершины.
+    :type source_idx: int
+    :param target_idx: Индекс целевой вершины.
+    :type target_idx: int
+    :return: Список индексов вершин, представляющий кратчайший путь от `source_idx` до `target_idx`.
+             Если путь отсутствует, возвращается пустой список.
+    :rtype: list[int]
+    """
         return []
 
     n = len(dist)
